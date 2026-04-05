@@ -1,0 +1,26 @@
+@model IEnumerable<PerfumeHaven.Models.Product>
+
+<div class="jumbotron jumbotron-fluid bg-dark text-white text-center">
+    <div class="container">
+        <h1 class="display-3">Chào mừng đến với Perfume Haven</h1>
+        <p class="lead">Nơi hội tụ những hương thơm tinh tế nhất thế giới.</p>
+        <a href="/Product" class="btn btn-primary btn-lg">Khám phá ngay</a>
+    </div>
+</div>
+
+<div class="container my-5">
+    <h2 class="text-center mb-5">Sản phẩm nổi bật</h2>
+    <div class="row">
+        @foreach (var item in Model) {
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0">
+                    <img src="@item.Image" class="card-img-top" alt="@item.Name">
+                    <div class="card-body text-center">
+                        <h5>@item.Name</h5>
+                        <p class="text-primary font-weight-bold">@item.Price.ToString("C")</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
